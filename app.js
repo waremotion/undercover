@@ -218,14 +218,21 @@ function updateResumeCard() {
 
 function showScreen(id) {
   currentScreenId = id;
+  document.querySelector('.app').dataset.screen = id;
   screens.forEach(screenId => {
     const element = $(screenId);
     if (element) element.classList.toggle('hidden', screenId !== id);
   });
+  $('rulesLink').classList.toggle('hidden', id !== 'homeScreen');
   saveSession();
   requestAnimationFrame(() => {
-    try { scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }
-    catch (error) { scrollTo(0, 0); }
+    if (currentScreenId !== id) return;
+    scrollTo(0, 0);
+    const heading = $(id).querySelector(id === 'homeScreen' ? 'h1' : 'h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
   });
 }
 
@@ -242,10 +249,14 @@ function clearStartError() {
 function showNameEntryError(message) {
   $('nameEntryError').textContent = message;
   $('nameEntryError').classList.remove('hidden');
+  $('singleNameInput').setAttribute('aria-invalid', 'true');
+  $('singleNameInput').setAttribute('aria-describedby', 'nameEntryError');
 }
 
 function clearNameEntryError() {
   $('nameEntryError').classList.add('hidden');
+  $('singleNameInput').removeAttribute('aria-invalid');
+  $('singleNameInput').removeAttribute('aria-describedby');
   $('nameEntryError').textContent = '';
 }
 
@@ -273,6 +284,7 @@ function renderNameEntryStep() {
   $('singleNameInput').value = '';
   clearNameEntryError();
   setTimeout(() => {
+    if (currentScreenId !== 'nameEntryScreen') return;
     try { $('singleNameInput').focus({ preventScroll: true }); }
     catch (error) { $('singleNameInput').focus(); }
   }, 180);
@@ -364,6 +376,7 @@ function showPass() {
   }
   const id = game.revealOrder[game.revealIndex];
   $('passPlayerName').textContent = game.players[id].name;
+  $('revealProgressText').textContent = `Joueur ${game.revealIndex + 1} sur ${game.revealOrder.length}`;
   $('revealProgress').style.width = `${(game.revealIndex / game.revealOrder.length) * 100}%`;
   showScreen('passScreen');
 }
@@ -371,12 +384,10 @@ function showPass() {
 function revealSecret() {
   const player = game.players[game.revealOrder[game.revealIndex]];
   if (player.role === 'white') {
-    $('secretRole').textContent = 'MR WHITE';
-    $('secretWord').textContent = 'AUCUN MOT';
+    $('secretWord').textContent = 'Aucun mot';
     $('secretWord').classList.add('whiteWord');
-    $('secretTip').textContent = 'Bluffe grâce aux indices entendus et tente de découvrir le mot des Civils.';
+    $('secretTip').textContent = 'Tu es Mr White. Bluffe grâce aux indices entendus et tente de découvrir le mot des Civils.';
   } else {
-    $('secretRole').textContent = 'TON MOT';
     $('secretWord').textContent = player.role === 'civil' ? game.pair.civil : game.pair.undercover;
     $('secretWord').classList.remove('whiteWord');
     $('secretTip').textContent = 'Mémorise-le. Ne le prononce jamais et ne montre pas cet écran.';
@@ -385,6 +396,7 @@ function revealSecret() {
 }
 
 function hideAndPass() {
+  $('secretWord').textContent = '';
   game.revealIndex += 1;
   showPass();
 }
@@ -434,13 +446,21 @@ function renderVoteGrid() {
 
   game.players.forEach(player => {
     const button = document.createElement('button');
+    const selected = selectedPlayerId === player.id;
     button.type = 'button';
-    button.className = `playerTile${!player.alive ? ' out' : ''}${selectedPlayerId === player.id ? ' selected' : ''}`;
+    button.className = `playerTile${!player.alive ? ' out' : ''}${selected ? ' selected' : ''}`;
     button.textContent = player.name;
     button.disabled = !player.alive;
+    button.setAttribute('aria-pressed', String(selected));
     button.onclick = () => {
+      const previous = $('voteGrid').querySelector('.selected');
+      if (previous) {
+        previous.classList.remove('selected');
+        previous.setAttribute('aria-pressed', 'false');
+      }
       selectedPlayerId = player.id;
-      renderVoteGrid();
+      button.classList.add('selected');
+      button.setAttribute('aria-pressed', 'true');
       $('eliminateBtn').disabled = false;
       saveSession();
     };
@@ -483,15 +503,14 @@ function showRecallWord() {
   const player = game && game.players.find(candidate => candidate.id === recallPlayerId && candidate.alive);
   if (!player) return;
   const isWhite = player.role === 'white';
-  $('recallBadge').textContent = isWhite ? 'MR WHITE' : 'TON MOT';
   $('recallWord').textContent = isWhite
-    ? 'AUCUN MOT'
+    ? 'Aucun mot'
     : (player.role === 'civil' ? game.pair.civil : game.pair.undercover);
   $('recallWord').classList.toggle('whiteWord', isWhite);
   $('recallWord').classList.remove('hidden');
   $('recallPrompt').classList.add('hidden');
   $('recallTip').textContent = isWhite
-    ? 'Tu dois continuer à bluffer grâce aux indices entendus.'
+    ? 'Tu es Mr White. Continue à bluffer grâce aux indices entendus.'
     : 'Mémorise-le sans le prononcer et sans montrer l’écran.';
   $('holdRecallBtn').textContent = 'Relâche pour cacher';
 }
@@ -499,10 +518,10 @@ function showRecallWord() {
 function hideRecallWord() {
   if (!$('recallWord')) return;
   $('recallWord').classList.add('hidden');
+  $('recallWord').textContent = '';
   $('recallPrompt').classList.remove('hidden');
-  $('recallPrompt').textContent = 'Maintiens le bouton pour afficher';
-  $('recallBadge').textContent = 'RAPPEL SECRET';
-  $('recallTip').textContent = 'Le mot disparaît dès que tu relâches.';
+  $('recallPrompt').textContent = 'Ton mot est caché';
+  $('recallTip').textContent = 'Le mot disparaît dès que tu relâches le bouton.';
   $('holdRecallBtn').textContent = 'Maintenir pour voir mon mot';
 }
 
@@ -532,7 +551,14 @@ function renderEliminationScreen() {
     $('continueBtn').classList.remove('hidden');
   }
   $('whiteGuessInput').value = '';
+  clearWhiteGuessError();
   showScreen('eliminationScreen');
+}
+
+function clearWhiteGuessError() {
+  $('whiteGuessError').classList.add('hidden');
+  $('whiteGuessInput').removeAttribute('aria-invalid');
+  $('whiteGuessInput').removeAttribute('aria-describedby');
 }
 
 function eliminateSelected() {
@@ -548,8 +574,10 @@ function eliminateSelected() {
 function checkWhiteGuess() {
   const guess = normalize($('whiteGuessInput').value);
   if (!guess) {
-    $('whiteGuessInput').classList.add('shake');
-    setTimeout(() => $('whiteGuessInput').classList.remove('shake'), 400);
+    $('whiteGuessInput').setAttribute('aria-invalid', 'true');
+    $('whiteGuessInput').setAttribute('aria-describedby', 'whiteGuessError');
+    $('whiteGuessError').classList.remove('hidden');
+    $('whiteGuessInput').focus();
     return;
   }
   if (guess === normalize(game.pair.civil)) {
@@ -633,7 +661,12 @@ function renderGroupManager(message = '') {
       <button type="button" class="memberToggle ${player.active ? 'remove' : 'restore'}" data-member-index="${index}">${player.active ? 'Retirer' : 'Rajouter'}</button>
     </div>`).join('');
   $('groupManageList').querySelectorAll('[data-member-index]').forEach(button => {
-    button.onclick = () => toggleGroupMember(Number(button.dataset.memberIndex));
+    button.onclick = () => {
+      const { memberIndex } = button.dataset;
+      const hadFocus = document.activeElement === button;
+      toggleGroupMember(Number(memberIndex));
+      if (hadFocus) $('groupManageList').querySelector(`[data-member-index="${memberIndex}"]`).focus({ preventScroll: true });
+    };
   });
 
   const projectedUnder = Math.min(settings.under, Math.max(1, activeCount - 3));
@@ -766,7 +799,11 @@ function bindReliableTap(element, handler) {
 
 function bindRecallHold() {
   const button = $('holdRecallBtn');
-  const start = event => { if (event.cancelable) event.preventDefault(); showRecallWord(); };
+  const start = event => {
+    if ('button' in event && event.button !== 0) return;
+    if (event.cancelable) event.preventDefault();
+    showRecallWord();
+  };
   const end = event => { if (event && event.cancelable) event.preventDefault(); hideRecallWord(); };
   if ('PointerEvent' in window) {
     button.addEventListener('pointerdown', event => {
@@ -780,6 +817,14 @@ function bindRecallHold() {
     button.addEventListener('mousedown', start);
     ['mouseup', 'mouseleave'].forEach(type => button.addEventListener(type, end));
   }
+  const isHoldKey = event => event.key === 'Enter' || event.key === ' ';
+  button.addEventListener('keydown', event => {
+    if (!isHoldKey(event)) return;
+    event.preventDefault();
+    if (!event.repeat) showRecallWord();
+  });
+  button.addEventListener('keyup', event => { if (isHoldKey(event)) end(event); });
+  button.addEventListener('blur', end);
   button.addEventListener('contextmenu', event => event.preventDefault());
 }
 
@@ -792,6 +837,49 @@ function registerServiceWorker() {
 function bindClick(id, handler) {
   const element = $(id);
   if (element) element.onclick = handler;
+}
+
+function bindTrial() {
+  const tickets = Array.from($('trial').querySelectorAll('[data-trial-word]'));
+  const status = $('trialStatus');
+  const reset = $('resetTrialBtn');
+  const replayPairs = [['Pomme', 'Poire'], ['Crêpe', 'Gaufre'], ['Thé', 'Café']];
+  let round = 0;
+
+  function setTicket(ticket, revealed) {
+    ticket.setAttribute('aria-pressed', String(revealed));
+    const word = ticket.querySelector('.ticketWord');
+    const number = ticket.querySelector('.ticketNumber').textContent;
+    word.textContent = revealed ? ticket.dataset.trialWord : `Mot ${number}`;
+  }
+
+  function updateTrial() {
+    const complete = tickets.every(ticket => ticket.getAttribute('aria-pressed') === 'true');
+    const intruder = tickets[(round + 1) % tickets.length];
+    tickets.forEach(ticket => ticket.classList.toggle('is-intruder', complete && ticket === intruder));
+    const message = complete
+      ? `« ${intruder.dataset.trialWord} » était le mot de l’Undercover.`
+      : 'Un seul mot est différent.';
+    if (status.textContent !== message) status.textContent = message;
+    reset.classList.toggle('hidden', !complete);
+  }
+
+  tickets.forEach(ticket => {
+    ticket.onclick = () => {
+      setTicket(ticket, ticket.getAttribute('aria-pressed') !== 'true');
+      updateTrial();
+    };
+  });
+  reset.onclick = () => {
+    round = (round + 1) % replayPairs.length;
+    const [civil, undercover] = replayPairs[round];
+    tickets.forEach((ticket, index) => {
+      ticket.dataset.trialWord = index === (round + 1) % tickets.length ? undercover : civil;
+      setTicket(ticket, false);
+    });
+    updateTrial();
+    tickets[0].focus();
+  };
 }
 
 OLD_NAME_KEYS.forEach(key => safeStorage.removeItem(key));
@@ -824,6 +912,7 @@ bindClick('discardSessionBtn', () => {
   selectedPlayerId = null;
   recallPlayerId = null;
   groupDraft = [];
+  $('newGameBtn').focus();
 });
 bindClick('backHomeBtn', () => showScreen('homeScreen'));
 $('categorySelect').onchange = event => {
@@ -860,6 +949,10 @@ bindClick('openRecallBtn', openRecallSecret);
 bindClick('finishRecallBtn', finishRecall);
 bindClick('eliminateBtn', eliminateSelected);
 bindClick('checkWhiteGuessBtn', checkWhiteGuess);
+$('whiteGuessInput').addEventListener('input', clearWhiteGuessError);
+$('whiteGuessInput').addEventListener('keydown', event => {
+  if (event.key === 'Enter') { event.preventDefault(); checkWhiteGuess(); }
+});
 bindClick('continueBtn', continueAfterElimination);
 bindClick('samePlayersBtn', openGroupManager);
 bindClick('startWithGroupBtn', startWithManagedGroup);
@@ -876,6 +969,7 @@ bindClick('resetBtn', () => {
   showScreen('setupScreen');
 });
 
+bindTrial();
 bindRecallHold();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
@@ -889,6 +983,7 @@ addEventListener('blur', hideRecallWord);
 addEventListener('orientationchange', () => setTimeout(() => scrollTo(0, 0), 180));
 
 applyPlatformLabel();
+$('wordPairCount').textContent = `${WORD_PAIRS.length} duos de mots`;
 updateSettingsUI();
 updateResumeCard();
 registerServiceWorker();

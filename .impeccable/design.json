@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T07:52:38Z",
+  "title": "Design System: Undercover Party",
+  "extensions": {
+    "colorMeta": {
+      "yellow": {
+        "role": "primary",
+        "displayName": "Jaune franc",
+        "tonalRamp": [
+          "oklch(15% 0.025 95.5)",
+          "oklch(25% 0.059 95.5)",
+          "oklch(36% 0.097 95.5)",
+          "oklch(48% 0.128 95.5)",
+          "oklch(60% 0.156 95.5)",
+          "oklch(72% 0.140 95.5)",
+          "oklch(84% 0.087 95.5)",
+          "oklch(95% 0.028 95.5)"
+        ]
+      },
+      "yellow-light": {
+        "role": "primary",
+        "displayName": "Jaune clair",
+        "tonalRamp": [
+          "oklch(15% 0.020 95.3)",
+          "oklch(25% 0.047 95.3)",
+          "oklch(36% 0.077 95.3)",
+          "oklch(48% 0.102 95.3)",
+          "oklch(60% 0.125 95.3)",
+          "oklch(72% 0.112 95.3)",
+          "oklch(84% 0.070 95.3)",
+          "oklch(95% 0.022 95.3)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Encre vert bouteille",
+        "tonalRamp": [
+          "oklch(15% 0.007 170.2)",
+          "oklch(25% 0.016 170.2)",
+          "oklch(36% 0.026 170.2)",
+          "oklch(48% 0.034 170.2)",
+          "oklch(60% 0.042 170.2)",
+          "oklch(72% 0.037 170.2)",
+          "oklch(84% 0.023 170.2)",
+          "oklch(95% 0.007 170.2)"
+        ]
+      },
+      "forest": {
+        "role": "primary",
+        "displayName": "Vert forêt",
+        "tonalRamp": [
+          "oklch(15% 0.008 167.3)",
+          "oklch(25% 0.019 167.3)",
+          "oklch(36% 0.031 167.3)",
+          "oklch(48% 0.041 167.3)",
+          "oklch(60% 0.050 167.3)",
+          "oklch(72% 0.045 167.3)",
+          "oklch(84% 0.028 167.3)",
+          "oklch(95% 0.009 167.3)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Vert doux",
+        "tonalRamp": [
+          "oklch(15% 0.008 125.8)",
+          "oklch(25% 0.019 125.8)",
+          "oklch(36% 0.031 125.8)",
+          "oklch(48% 0.042 125.8)",
+          "oklch(60% 0.051 125.8)",
+          "oklch(72% 0.046 125.8)",
+          "oklch(84% 0.028 125.8)",
+          "oklch(95% 0.009 125.8)"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Rouge",
+        "tonalRamp": [
+          "oklch(15% 0.023 29.7)",
+          "oklch(25% 0.055 29.7)",
+          "oklch(36% 0.089 29.7)",
+          "oklch(48% 0.118 29.7)",
+          "oklch(60% 0.144 29.7)",
+          "oklch(72% 0.130 29.7)",
+          "oklch(84% 0.081 29.7)",
+          "oklch(95% 0.026 29.7)"
+        ]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Rose pâle",
+        "tonalRamp": [
+          "oklch(15% 0.005 41.5)",
+          "oklch(25% 0.013 41.5)",
+          "oklch(36% 0.020 41.5)",
+          "oklch(48% 0.027 41.5)",
+          "oklch(60% 0.033 41.5)",
+          "oklch(72% 0.030 41.5)",
+          "oklch(84% 0.018 41.5)",
+          "oklch(95% 0.006 41.5)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Rouge brun du focus",
+        "tonalRamp": [
+          "oklch(15% 0.019 32.7)",
+          "oklch(25% 0.044 32.7)",
+          "oklch(36% 0.072 32.7)",
+          "oklch(48% 0.096 32.7)",
+          "oklch(60% 0.117 32.7)",
+          "oklch(72% 0.105 32.7)",
+          "oklch(84% 0.065 32.7)",
+          "oklch(95% 0.021 32.7)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papier clair",
+        "tonalRamp": [
+          "oklch(15% 0.003 95.2)",
+          "oklch(25% 0.006 95.2)",
+          "oklch(36% 0.010 95.2)",
+          "oklch(48% 0.013 95.2)",
+          "oklch(60% 0.016 95.2)",
+          "oklch(72% 0.014 95.2)",
+          "oklch(84% 0.009 95.2)",
+          "oklch(95% 0.003 95.2)"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Crème",
+        "tonalRamp": [
+          "oklch(15% 0.006 93.8)",
+          "oklch(25% 0.014 93.8)",
+          "oklch(36% 0.023 93.8)",
+          "oklch(48% 0.031 93.8)",
+          "oklch(60% 0.038 93.8)",
+          "oklch(72% 0.034 93.8)",
+          "oklch(84% 0.021 93.8)",
+          "oklch(95% 0.007 93.8)"
+        ]
+      },
+      "shell": {
+        "role": "neutral",
+        "displayName": "Beige",
+        "tonalRamp": [
+          "oklch(15% 0.004 90.1)",
+          "oklch(25% 0.010 90.1)",
+          "oklch(36% 0.016 90.1)",
+          "oklch(48% 0.021 90.1)",
+          "oklch(60% 0.026 90.1)",
+          "oklch(72% 0.024 90.1)",
+          "oklch(84% 0.015 90.1)",
+          "oklch(95% 0.005 90.1)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Filet olive",
+        "tonalRamp": [
+          "oklch(15% 0.007 106.1)",
+          "oklch(25% 0.017 106.1)",
+          "oklch(36% 0.028 106.1)",
+          "oklch(48% 0.037 106.1)",
+          "oklch(60% 0.045 106.1)",
+          "oklch(72% 0.041 106.1)",
+          "oklch(84% 0.025 106.1)",
+          "oklch(95% 0.008 106.1)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Encre adoucie",
+        "tonalRamp": [
+          "oklch(15% 0.007 148.0)",
+          "oklch(25% 0.018 148.0)",
+          "oklch(36% 0.029 148.0)",
+          "oklch(48% 0.038 148.0)",
+          "oklch(60% 0.046 148.0)",
+          "oklch(72% 0.042 148.0)",
+          "oklch(84% 0.026 148.0)",
+          "oklch(95% 0.008 148.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Titre d’accueil",
+        "purpose": "Nom du jeu."
+      },
+      "headline": {
+        "displayName": "Titre de panneau",
+        "purpose": "Étapes et sections du jeu."
+      },
+      "secret": {
+        "displayName": "Mot privé",
+        "purpose": "Mot sur le billet retourné."
+      },
+      "body": {
+        "displayName": "Texte courant",
+        "purpose": "Consignes et règles."
+      },
+      "label": {
+        "displayName": "Libellé",
+        "purpose": "Étiquettes de champs."
+      }
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Bascule des billets et retour des boutons."
+      },
+      {
+        "name": "ticket-turn",
+        "value": "240ms",
+        "purpose": "Bascule du billet d’essai et du billet privé."
+      },
+      {
+        "name": "button-press",
+        "value": "90ms",
+        "purpose": "Réponse à la pression sur les boutons."
+      },
+      {
+        "name": "hero-title-enter",
+        "value": "700ms",
+        "purpose": "Entrée du titre d’accueil."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Affiche immédiatement les états révélés et l’accueil."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "largeur réduite",
+        "value": "1110px"
+      },
+      {
+        "name": "accueil empilé",
+        "value": "849px"
+      },
+      {
+        "name": "vote en colonnes",
+        "value": "850px"
+      },
+      {
+        "name": "téléphone",
+        "value": "480px"
+      },
+      {
+        "name": "téléphone étroit",
+        "value": "359px"
+      },
+      {
+        "name": "paysage bas",
+        "value": "460px"
+      },
+      {
+        "name": "tour des prénoms côte à côte",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Action principale",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Commande principale sur papier clair ou sur jaune.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Distribuer les rôles</button>",
+      "css": ".ds-btn-primary { min-height: 48px; padding: 11px 16px; border: 1px solid var(--ink, #17362c); border-radius: 9px; background: var(--ink, #17362c); color: var(--cream, #fff7db); font: 750 1rem/1.3 system-ui, sans-serif; cursor: pointer; transition: background-color 120ms var(--ease, cubic-bezier(.2, .8, .2, 1)), transform 90ms var(--ease, cubic-bezier(.2, .8, .2, 1)); } @media (hover: hover) { .ds-btn-primary:hover { background: var(--forest, #204638); } } .ds-btn-primary:active { transform: translateY(1px) scale(.985); } @media (prefers-reduced-motion: reduce) { .ds-btn-primary:active { transform: none; } } .ds-btn-primary:focus-visible { outline: 3px solid var(--focus, #8e3b2b); outline-offset: 4px; }"
+    },
+    {
+      "name": "Action secondaire",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bouton crème pour une action complémentaire.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\" aria-label=\"Ajouter un joueur\">+</button>",
+      "css": ".ds-btn-secondary { min-height: 48px; padding: 11px 16px; border: 1px solid var(--ink, #17362c); border-radius: 9px; background: var(--cream, #fff7db); color: var(--ink, #17362c); font: 750 1rem/1.3 system-ui, sans-serif; cursor: pointer; transition: background-color 120ms var(--ease, cubic-bezier(.2, .8, .2, 1)), transform 90ms var(--ease, cubic-bezier(.2, .8, .2, 1)); } @media (hover: hover) { .ds-btn-secondary:hover { background: var(--mint, #d3e2be); } } .ds-btn-secondary:active { transform: translateY(1px) scale(.985); } @media (prefers-reduced-motion: reduce) { .ds-btn-secondary:active { transform: none; } } .ds-btn-secondary:focus-visible { outline: 3px solid var(--focus, #8e3b2b); outline-offset: 4px; } .ds-btn-secondary { width: 48px; padding: 0; font-size: 1.25rem; }"
+    },
+    {
+      "name": "Action de retour",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Contour fin pour un retour ou une action de moindre priorité.",
+      "html": "<button type=\"button\" class=\"ds-btn-ghost\">Retour aux résultats</button>",
+      "css": ".ds-btn-ghost { min-height: 48px; padding: 11px 16px; border: 1px solid var(--line, #9c9b7b); border-radius: 9px; background: transparent; color: var(--ink, #17362c); font: 750 1rem/1.3 system-ui, sans-serif; cursor: pointer; transition: background-color 120ms var(--ease, cubic-bezier(.2, .8, .2, 1)), transform 90ms var(--ease, cubic-bezier(.2, .8, .2, 1)); } @media (hover: hover) { .ds-btn-ghost:hover { background: var(--mint, #d3e2be); } } .ds-btn-ghost:active { transform: translateY(1px) scale(.985); } @media (prefers-reduced-motion: reduce) { .ds-btn-ghost:active { transform: none; } } .ds-btn-ghost:focus-visible { outline: 3px solid var(--focus, #8e3b2b); outline-offset: 4px; }"
+    },
+    {
+      "name": "Action sensible",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Bouton rouge pour confirmer une élimination.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Éliminer le joueur sélectionné</button>",
+      "css": ".ds-btn-danger { min-height: 48px; padding: 11px 16px; border: 1px solid var(--red, #9e3327); border-radius: 9px; background: var(--red, #9e3327); color: white; font: 750 1rem/1.3 system-ui, sans-serif; cursor: pointer; transition: background-color 120ms var(--ease, cubic-bezier(.2, .8, .2, 1)), transform 90ms var(--ease, cubic-bezier(.2, .8, .2, 1)); } @media (hover: hover) { .ds-btn-danger:hover { background: #80271f; } } .ds-btn-danger:active { transform: translateY(1px) scale(.985); } @media (prefers-reduced-motion: reduce) { .ds-btn-danger:active { transform: none; } } .ds-btn-danger:focus-visible { outline: 3px solid var(--focus, #8e3b2b); outline-offset: 4px; }"
+    },
+    {
+      "name": "Commande textuelle",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Action soulignée à cible tactile de 44 pixels.",
+      "html": "<button type=\"button\" class=\"ds-text\">Abandonner la partie</button>",
+      "css": ".ds-text { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--ink, #17362c); font: 700 1rem/1.5 system-ui, sans-serif; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; } @media (hover: hover) { .ds-text:hover { color: var(--red, #9e3327); text-decoration-thickness: 2px; } } .ds-text:focus-visible { outline: 3px solid var(--focus, #8e3b2b); outline-offset: 4px; }"
+    },
+    {
+      "name": "Champ avec étiquette",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Champ sur papier clair avec contour de focus et état invalide.",
+      "html": "<label class=\"ds-label\">Ton prénom<input class=\"ds-field\" autocomplete=\"off\"></label>",
+      "css": ".ds-label { display: block; color: var(--ink, #17362c); font: 750 .9375rem/1.5 system-ui, sans-serif; } .ds-field { display: block; min-height: 48px; width: min(100%, 20rem); box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line, #9c9b7b); border-radius: 9px; background: var(--paper, #fffcf0); color: var(--ink, #17362c); caret-color: var(--red, #9e3327); font: 1rem/1.5 system-ui, sans-serif; } .ds-field[aria-invalid=\"true\"] { border-color: var(--red, #9e3327); } .ds-field:focus-visible { outline: 3px solid var(--focus, #8e3b2b); outline-offset: 4px; }"
+    },
+    {
+      "name": "Lien des règles",
+      "kind": "nav",
+      "refersTo": "rules-link",
+      "description": "Lien « Règles du jeu » dans l’en-tête.",
+      "html": "<a class=\"ds-rules-link\" href=\"#ds-rules\">Règles du jeu</a>",
+      "css": ".ds-rules-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink, #17362c); font: 700 1rem/1.5 system-ui, sans-serif; padding-bottom: 2px; text-decoration: none; background: linear-gradient(var(--muted, #465f49), var(--muted, #465f49)) 0 100% / 100% 1px no-repeat; } .ds-rules-link:is(:hover, :focus-visible) { background-image: linear-gradient(currentColor, currentColor); } .ds-rules-link:focus-visible { outline: 3px solid var(--focus, #8e3b2b); outline-offset: 4px; }"
+    },
+    {
+      "name": "Étiquette de rôle",
+      "kind": "chip",
+      "refersTo": "role-label",
+      "description": "Rôle nommé publiquement au moment de l’élimination.",
+      "html": "<span class=\"ds-role\">Undercover</span>",
+      "css": ".ds-role { display: inline-block; padding: 5px 9px; border-radius: 5px; background: var(--rose, #f9ded4); color: var(--red, #9e3327); font: 800 .875rem/1.5 system-ui, sans-serif; }"
+    },
+    {
+      "name": "Billet d’essai",
+      "kind": "custom",
+      "refersTo": "trial-ticket",
+      "description": "Bouton numéroté à encoches. La face retournée et le billet différent ont chacun un état visuel.",
+      "html": "<div class=\"ds-demo\"><button type=\"button\" class=\"ds-demo-ticket\" aria-pressed=\"false\"><span class=\"ds-demo-number\" aria-hidden=\"true\">1</span><span class=\"ds-demo-word\">Mot 1</span><span class=\"ds-demo-action\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"ds-demo-ticket ds-demo-intruder\" aria-pressed=\"true\"><span class=\"ds-demo-number\" aria-hidden=\"true\">2</span><span class=\"ds-demo-word\">Poire</span><span class=\"ds-demo-action\" aria-hidden=\"true\"></span></button></div>",
+      "css": ".ds-demo { display: grid; gap: 9px; max-width: 24rem; padding: 17px; border-radius: 14px; background: var(--ink, #17362c); } .ds-demo-ticket { position: relative; display: flex; width: 100%; min-height: 62px; align-items: center; overflow: hidden; padding: 0; border: 0; border-radius: 6px; background: var(--cream, #fff7db); color: var(--ink, #17362c); cursor: pointer; } .ds-demo-ticket::before, .ds-demo-ticket::after { position: absolute; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--ink, #17362c); content: \"\"; } .ds-demo-ticket::before { left: -5px; } .ds-demo-ticket::after { right: -5px; } .ds-demo-ticket:hover, .ds-demo-ticket[aria-pressed=\"true\"] { background: var(--yellow-light, #ffe580); } .ds-demo-ticket.ds-demo-intruder { background: var(--rose, #f9ded4); color: var(--red, #9e3327); } .ds-demo-number { display: grid; align-self: stretch; flex: 0 0 16%; min-width: 50px; place-items: center; border-right: 1px dashed currentColor; font: 900 1.5rem/1.1 var(--display, \"Noto Display\", \"Arial Narrow\", system-ui, sans-serif); } .ds-demo-word { flex: 1 1 auto; margin: 0 14px; text-align: left; font: 900 2rem/1.1 var(--display, \"Noto Display\", \"Arial Narrow\", system-ui, sans-serif); letter-spacing: -.025em; } .ds-demo-action { position: relative; width: 25px; height: 25px; margin-right: 14px; border: 1px solid currentColor; border-radius: 50%; } .ds-demo-action::before, .ds-demo-action::after { position: absolute; top: 50%; left: 50%; width: 11px; border-top: 2px solid currentColor; transform: translate(-50%, -50%); content: \"\"; } .ds-demo-action::after { transform: translate(-50%, -50%) rotate(90deg); } .ds-demo-ticket[aria-pressed=\"true\"] .ds-demo-action::after { content: none; } .ds-demo-ticket:focus-visible { outline: 3px solid var(--yellow, #f6d54a); outline-offset: 4px; } @keyframes ds-turn-ticket { from { transform: perspective(520px) rotateX(-25deg) scaleY(.9); } to { transform: none; } } .ds-demo-ticket[aria-pressed=\"true\"] { animation: ds-turn-ticket 240ms var(--ease, cubic-bezier(.2, .8, .2, 1)); } @media (prefers-reduced-motion: reduce) { .ds-demo-ticket[aria-pressed=\"true\"] { animation: none; } }"
+    },
+    {
+      "name": "Billet privé retourné",
+      "kind": "card",
+      "refersTo": "word-ticket",
+      "description": "Mot isolé en grand après le geste de révélation.",
+      "html": "<div class=\"ds-private-wrap\"><div class=\"ds-private\"><strong class=\"ds-private-word\">Pomme</strong><p class=\"ds-private-tip\">Mémorise-le.</p></div></div>",
+      "css": ".ds-private-wrap { max-width: 26rem; padding: 17px; border-radius: 14px; background: var(--ink, #17362c); } .ds-private { position: relative; display: flex; min-height: 254px; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; box-sizing: border-box; padding: 17px; border-radius: 14px; background: var(--yellow, #f6d54a); color: var(--ink, #17362c); text-align: center; } .ds-private::before, .ds-private::after { position: absolute; top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: var(--ink, #17362c); content: \"\"; } .ds-private::before { left: -8px; } .ds-private::after { right: -8px; } .ds-private-word { max-width: 100%; overflow-wrap: anywhere; font: 900 3.5rem/1.04 var(--display, \"Noto Display\", \"Arial Narrow\", system-ui, sans-serif); letter-spacing: -.025em; } .ds-private-tip { margin: 12px 0 0; font: .9375rem/1.5 system-ui, sans-serif; } @keyframes ds-turn-ticket { from { transform: perspective(520px) rotateX(-25deg) scaleY(.9); } to { transform: none; } } .ds-private { animation: ds-turn-ticket 240ms var(--ease, cubic-bezier(.2, .8, .2, 1)); } @media (prefers-reduced-motion: reduce) { .ds-private { animation: none; } }"
+    },
+    {
+      "name": "Tour des prénoms",
+      "kind": "panel",
+      "refersTo": "game-panel",
+      "description": "Le formulaire sombre réunit la progression, le champ clair et l’action jaune.",
+      "html": "<div class=\"ds-name-panel\"><p>Personne 2 sur 5</p><div class=\"ds-name-progress\"></div><label>Ton prénom<input value=\"Maëlys\"></label><button type=\"button\">Valider et passer à mon voisin</button></div>",
+      "css": ".ds-name-panel { max-width: 24rem; padding: 17px; border-radius: 14px; background: var(--ink, #17362c); color: var(--cream, #fff7db); font: .9375rem/1.5 system-ui, sans-serif; } .ds-name-panel p { margin: 0; } .ds-name-progress { height: 6px; margin: 6px 0 16px; border-radius: 3px; background: linear-gradient(90deg, var(--yellow, #f6d54a) 20%, var(--forest, #204638) 20%); } .ds-name-panel label { display: block; } .ds-name-panel input, .ds-name-panel button { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 0; border-radius: 9px; color: var(--ink, #17362c); font: inherit; } .ds-name-panel input { display: block; min-height: 54px; margin: 6px 0 16px; background: var(--paper, #fffcf0); } .ds-name-panel button { min-height: 48px; background: var(--yellow, #f6d54a); font-weight: 750; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Jeu de table imprimé",
+    "overview": "Le fond jaune, les panneaux vert bouteille et les billets perforés reprennent les formes d’un jeu de table imprimé. Les mêmes encoches se retrouvent dans le tour d’essai, sur le billet scellé et autour du mot révélé.\n\nLe tour des prénoms reprend les deux zones de l’accueil. L’invitation se lit sur le fond jaune et le formulaire se trouve dans le panneau sombre. Le passage, le vote et les résultats reprennent cette association, avec du papier clair pour les champs et les billets.",
+    "keyCharacteristics": [
+      "Jaune franc autour des panneaux vert bouteille, avec du papier clair pour les champs et les billets.",
+      "Titres condensés et gras. Les consignes restent en caractères système.",
+      "Billets à encoches latérales, filets fins et aplats.",
+      "Retournement au toucher ou au clavier, avec une brève bascule du billet."
+    ],
+    "rules": [
+      {
+        "name": "Règle des états lisibles",
+        "body": "Associer le rôle ou le résultat au texte visible, y compris quand une couleur permet de le repérer plus vite.",
+        "section": "colors"
+      },
+      {
+        "name": "Règle du passage",
+        "body": "Donner la première place au prénom sur l’écran de passage et au mot sur le billet retourné.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Présenter le même billet scellé pour tous les rôles jusqu’au geste de révélation.",
+      "Garder un libellé visible pour le rôle révélé, l’élimination et le résultat de l’essai.",
+      "Conserver les changements de texte et de couleur quand la préférence de mouvement réduit est active."
+    ],
+    "donts": []
+  }
+}
