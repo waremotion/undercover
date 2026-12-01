@@ -1,304 +1,323 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17122d">
-<meta name="color-scheme" content="dark">
-<meta name="format-detection" content="telephone=no">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sketchy!">
-<meta name="description" content="Sketchy! — jeu mobile de déduction sociale pour soirées entre amis. Fonctionne hors ligne après la première ouverture.">
-<title>Sketchy!</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="session.css">
-<link rel="stylesheet" href="i18n.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6d54a">
+  <meta name="color-scheme" content="light">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sketchy!">
+  <meta name="description" content="Jeu Undercover mobile pour soirées entre amis. Fonctionne hors ligne après la première ouverture.">
+  <meta property="og:title" content="Sketchy!">
+  <meta property="og:description" content="Le jeu de déduction sur un seul téléphone, pour 4 à 20 joueurs.">
+  <title>Sketchy!</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="i18n.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
 <body>
-<div class="brick-field" aria-hidden="true"><i class="brick"></i><i class="brick"></i><i class="brick"></i><i class="brick"></i><i class="brick"></i><i class="brick"></i><i class="brick"></i><i class="brick"></i><i class="brick"></i><i class="brick"></i></div>
-<div class="app">
-  <header class="topbar">
-    <div class="logo"><div class="logoMark">🕵️</div>SKETCHY<span>!</span></div>
-    <div class="topbarTools">
-      <div class="languageSwitch" role="group" data-i18n-aria-label="language.label">
-        <button type="button" class="languageBtn" data-lang="fr" aria-pressed="true">FR</button>
-        <button type="button" class="languageBtn" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <div class="topPill" id="pairCountPill">556 duos</div>
-    </div>
-  </header>
-
-  <section id="homeScreen">
-    <div class="card hero">
-      <div class="roleBricks">
-        <span class="roleBrick civilBrick" data-i18n="common.civilians">CIVILS</span>
-        <span class="roleBrick underBrick" data-i18n="common.undercover">UNDERCOVER</span>
-        <span class="roleBrick whiteBrick" data-i18n="common.mrWhite">MR WHITE</span>
-      </div>
-      <h1 data-i18n-html="home.heroTitle">Un mot.<br><em>Des suspects.</em></h1>
-      <p data-i18n="home.heroText">Faites circuler un seul téléphone, donnez des indices et démasquez ceux qui n’ont pas exactement le même mot.</p>
-      <button type="button" class="btn" id="newGameBtn" data-i18n="home.start">Lancer une partie</button>
-    </div>
-
-    <div class="card resumeSessionCard hidden" id="resumeSessionCard">
-      <div class="resumeSessionIcon">💾</div>
-      <div class="resumeSessionContent">
-        <div class="eyebrow" data-i18n="resume.eyebrow">Session Sketchy! retrouvée sur ce téléphone</div>
-        <h2 data-i18n="resume.title">Reprendre la partie</h2>
-        <p id="resumeSessionMeta"></p>
-        <div class="resumeSessionActions">
-          <button type="button" class="btn green" id="resumeSessionBtn" data-i18n="resume.resume">Reprendre là où on en était</button>
-          <button type="button" class="btn ghost" id="discardSessionBtn" data-i18n="resume.discard">Abandonner cette session</button>
+  <div class="app" data-screen="homeScreen">
+    <a class="skipLink skip-link" href="#main" data-i18n="home.skip">Aller au jeu</a>
+    <header class="topbar wrap">
+      <div class="logo"><span class="logoTicket" aria-hidden="true"></span>Sketchy!</div>
+      <div class="topbarTools">
+        <a class="rulesLink m-link" id="rulesLink" href="#rules" data-i18n="home.rulesLink">Règles du jeu</a>
+        <div class="languageSwitch" role="group" data-i18n-aria-label="language.label">
+          <button type="button" class="languageBtn" data-lang="fr" data-i18n-aria-label="language.fr">FR</button>
+          <button type="button" class="languageBtn" data-lang="en" data-i18n-aria-label="language.en">EN</button>
         </div>
       </div>
-    </div>
+    </header>
 
-    <div class="card">
-      <h2 data-i18n="home.howTo">Comment jouer</h2>
-      <div class="rulesGrid">
-        <div class="rule"><div class="ruleNum">1</div><p data-i18n="home.rule1">Chacun regarde secrètement son mot. Les Civils ont le même mot, les Undercover un mot proche, Mr White aucun mot.</p></div>
-        <div class="rule"><div class="ruleNum">2</div><p data-i18n="home.rule2">À tour de rôle, donnez un indice court sans prononcer votre mot.</p></div>
-        <div class="rule"><div class="ruleNum">3</div><p data-i18n="home.rule3">Discutez puis éliminez un suspect. Seul son rôle est révélé ; les mots restent secrets.</p></div>
-        <div class="rule"><div class="ruleNum">4</div><p data-i18n="home.rule4">Les Civils chassent les intrus. Les Undercover doivent survivre. Mr White peut gagner en devinant le mot des Civils.</p></div>
-      </div>
-    </div>
-  </section>
+    <main id="main" tabindex="-1">
+      <section id="homeScreen" aria-labelledby="homeTitle">
+        <div class="homeHero hero wrap" data-enter>
+          <div class="heroCopy">
+            <h1 id="homeTitle" data-enter-whole>Sketchy!</h1>
+            <p class="hero__lead" data-i18n-html="home.lead">Le jeu de déduction sur un seul téléphone, pour <strong>4 à 20 joueurs.</strong></p>
+            <div class="resumeSessionCard hidden" id="resumeSessionCard">
+              <p id="resumeSessionMeta"></p>
+              <div class="resumeSessionActions">
+                <button type="button" class="btn primary" id="resumeSessionBtn" data-i18n="resume.title">Reprendre la partie</button>
+                <button type="button" class="textButton" id="discardSessionBtn" data-i18n="resume.discard">Abandonner la partie</button>
+              </div>
+            </div>
+            <button type="button" class="btn primary startButton" id="newGameBtn"><span data-i18n="home.start">Lancer une partie</span><span class="arrow" aria-hidden="true"></span></button>
+          </div>
 
-  <section id="setupScreen" class="hidden">
-    <div class="card">
-      <h2 data-i18n="setup.title">Préparer la table</h2>
-      <div class="grid two">
-        <div>
-          <label data-i18n="setup.players">Nombre de joueurs</label>
-          <div class="counter">
-            <button type="button" class="btn secondary" data-counter="players" data-dir="-1">−</button>
-            <div class="counterValue" id="playersValue">13</div>
-            <button type="button" class="btn secondary" data-counter="players" data-dir="1">+</button>
+          <div class="trial" id="trial" data-enter-media aria-labelledby="trialTitle">
+            <div class="trialHeading">
+              <h2 id="trialTitle" data-i18n="trial.title">Un tour d’essai</h2>
+              <p data-i18n="trial.hint">Retourne les trois mots.</p>
+            </div>
+            <div class="trialWords" role="group" aria-labelledby="trialTitle">
+              <button type="button" class="btn trialTicket" data-trial-word aria-pressed="false"><span class="ticketNumber" aria-hidden="true">1</span><span class="ticketWord">Mot 1</span><span class="ticketAction" aria-hidden="true"></span></button>
+              <button type="button" class="btn trialTicket" data-trial-word aria-pressed="false"><span class="ticketNumber" aria-hidden="true">2</span><span class="ticketWord">Mot 2</span><span class="ticketAction" aria-hidden="true"></span></button>
+              <button type="button" class="btn trialTicket" data-trial-word aria-pressed="false"><span class="ticketNumber" aria-hidden="true">3</span><span class="ticketWord">Mot 3</span><span class="ticketAction" aria-hidden="true"></span></button>
+            </div>
+            <div class="trialFooter">
+              <p id="trialStatus" role="status">Un seul mot est différent.</p>
+              <button type="button" class="textButton hidden" id="resetTrialBtn" data-i18n="trial.reset">Rejouer l’essai</button>
+            </div>
           </div>
         </div>
-        <div>
-          <label data-i18n="setup.theme">Thème des mots</label>
-          <select id="categorySelect">
-            <option value="all" data-i18n="category.all">Mélange complet</option>
-            <option value="food" data-i18n="category.food">Cuisine</option>
-            <option value="objects" data-i18n="category.objects">Objets</option>
-            <option value="places" data-i18n="category.places">Lieux & voyages</option>
-            <option value="nature" data-i18n="category.nature">Animaux & nature</option>
-            <option value="culture" data-i18n="category.culture">Culture & loisirs</option>
-            <option value="daily" data-i18n="category.daily">Vie quotidienne</option>
-          </select>
-          <div class="miniInfo" id="poolStatus"></div>
+
+        <section class="rules" id="rules" tabindex="-1" aria-labelledby="rulesTitle">
+          <div class="rulesInner wrap">
+            <div>
+              <h2 id="rulesTitle" data-i18n="home.rulesTitle">Le tour de table</h2>
+              <p id="wordPairCount">556 duos de mots</p>
+            </div>
+            <ol class="rulesList">
+              <li><h3 data-i18n="home.rule1Title">Lis ton billet</h3><p data-i18n="home.rule1">Les Civils reçoivent le même mot. Les Undercover ont un mot proche. Mr White joue sans mot.</p></li>
+              <li><h3 data-i18n="home.rule2Title">Donne un indice</h3><p data-i18n="home.rule2">Chacun donne un indice à son tour, sans prononcer le mot qu’il a reçu.</p></li>
+              <li><h3 data-i18n="home.rule3Title">Vote avec la table</h3><p data-i18n="home.rule3">Discutez, puis éliminez un suspect. Son rôle est révélé et les mots restent secrets.</p></li>
+              <li><h3 data-i18n="home.rule4Title">La fin de partie</h3><p data-i18n="home.rule4">Les Civils chassent les intrus. Les Undercover cherchent à survivre. Mr White peut gagner en devinant le mot des Civils.</p></li>
+            </ol>
+          </div>
+        </section>
+      </section>
+
+      <section id="setupScreen" class="gameScreen hidden" aria-labelledby="setupTitle">
+        <div class="panel">
+          <h2 id="setupTitle" data-i18n="setup.title">Préparer la table</h2>
+          <div class="setupGrid">
+            <div>
+              <div class="fieldLabel" id="playersLabel" data-i18n="setup.players">Nombre de joueurs</div>
+              <div class="counter" role="group" aria-labelledby="playersLabel">
+                <button type="button" class="btn secondary" data-counter="players" data-dir="-1" aria-label="Retirer un joueur" data-i18n-aria-label="setup.players.decrease">−</button>
+                <output class="counterValue" id="playersValue" aria-live="polite">13</output>
+                <button type="button" class="btn secondary" data-counter="players" data-dir="1" aria-label="Ajouter un joueur" data-i18n-aria-label="setup.players.increase">+</button>
+              </div>
+            </div>
+            <div>
+              <label for="categorySelect" data-i18n="setup.theme">Thème des mots</label>
+              <div class="selectField">
+                <select id="categorySelect" aria-describedby="poolStatus">
+                  <option value="all" data-i18n="category.all">Mélange complet</option>
+                  <option value="food" data-i18n="category.food">Cuisine</option>
+                  <option value="objects" data-i18n="category.objects">Objets</option>
+                  <option value="places" data-i18n="category.places">Lieux &amp; voyages</option>
+                  <option value="nature" data-i18n="category.nature">Animaux &amp; nature</option>
+                  <option value="culture" data-i18n="category.culture">Culture &amp; loisirs</option>
+                  <option value="daily" data-i18n="category.daily">Vie quotidienne</option>
+                </select>
+              </div>
+              <div class="miniInfo" id="poolStatus"></div>
+            </div>
+          </div>
+
+          <div class="setupGrid roleCounters">
+            <div class="roleBox under">
+              <div class="fieldLabel" id="underLabel" data-i18n="common.undercover">Undercover</div>
+              <div class="counter" role="group" aria-labelledby="underLabel">
+                <button type="button" class="btn secondary" data-counter="under" data-dir="-1" aria-label="Retirer un Undercover" data-i18n-aria-label="setup.under.decrease">−</button>
+                <output class="counterValue" id="underValue" aria-live="polite">2</output>
+                <button type="button" class="btn secondary" data-counter="under" data-dir="1" aria-label="Ajouter un Undercover" data-i18n-aria-label="setup.under.increase">+</button>
+              </div>
+            </div>
+            <div class="roleBox white">
+              <div class="fieldLabel" id="whiteLabel" data-i18n="common.mrWhite">Mr White</div>
+              <div class="counter" role="group" aria-labelledby="whiteLabel">
+                <button type="button" class="btn secondary" data-counter="white" data-dir="-1" aria-label="Retirer un Mr White" data-i18n-aria-label="setup.white.decrease">−</button>
+                <output class="counterValue" id="whiteValue" aria-live="polite">1</output>
+                <button type="button" class="btn secondary" data-counter="white" data-dir="1" aria-label="Ajouter un Mr White" data-i18n-aria-label="setup.white.increase">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="notice" id="balanceNotice"></div>
+          <button type="button" class="textButton" id="resetWordsBtn" data-i18n="setup.resetHistory">Réinitialiser l’historique des mots</button>
         </div>
-      </div>
-      <div class="divider"></div>
-      <div class="roleCounters">
-        <div class="roleBox under">
-          <label data-i18n="common.undercover">Undercover</label>
-          <div class="counter"><button type="button" class="btn secondary" data-counter="under" data-dir="-1">−</button><div class="counterValue" id="underValue">2</div><button type="button" class="btn secondary" data-counter="under" data-dir="1">+</button></div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="startNameEntryBtn"><span data-i18n="setup.enterNames">Faire le tour des prénoms</span> <span class="arrow" aria-hidden="true"></span></button>
+          <button type="button" class="btn ghost" id="backHomeBtn" data-i18n="common.back">Retour</button>
         </div>
-        <div class="roleBox white">
-          <label data-i18n="common.mrWhite">Mr White</label>
-          <div class="counter"><button type="button" class="btn secondary" data-counter="white" data-dir="-1">−</button><div class="counterValue" id="whiteValue">1</div><button type="button" class="btn secondary" data-counter="white" data-dir="1">+</button></div>
+        <div class="startError hidden" id="startError" role="alert"></div>
+        <details class="seatingCard">
+          <summary data-i18n="setup.seatingTitle">Ordre des joueurs et prénoms</summary>
+          <p data-i18n="setup.seatingText">Chacun saisit son prénom, puis passe le téléphone à son voisin, toujours dans le même sens.</p>
+          <p class="privacyNote" data-i18n="setup.privacy">Les prénoms restent sur ce téléphone pour permettre la reprise. Ils sont effacés lorsque vous lancez une nouvelle partie ou abandonnez la session.</p>
+        </details>
+      </section>
+
+      <section id="nameEntryScreen" class="gameScreen nameEntryScreen hidden" aria-labelledby="nameEntryTitle">
+        <div class="nameEntryIntro">
+          <h2 id="nameEntryTitle">Quel est ton prénom ?</h2>
+          <p id="nameEntryInstruction">Tu es la première personne de la ronde. Entre ton prénom.</p>
         </div>
-      </div>
-      <div style="height:12px"></div><div class="notice" id="balanceNotice"></div>
-      <div style="height:12px"></div><button type="button" class="btn ghost small" id="resetWordsBtn" data-i18n="setup.resetHistory">Réinitialiser l’historique des mots</button>
-    </div>
+        <div class="panel nameEntryPanel">
+          <div class="progressCaption" id="nameEntryProgressText">Personne 1 sur 13</div>
+          <div class="progress" aria-hidden="true"><div id="nameEntryProgress"></div></div>
+          <label for="singleNameInput" data-i18n="names.placeholder">Ton prénom</label>
+          <input id="singleNameInput" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next">
+          <div class="fieldError hidden" id="nameEntryError" role="alert">Entre un prénom avant de continuer.</div>
+          <div class="stackActions">
+            <button type="button" class="btn primary" id="saveNameAndPassBtn">Valider et passer à mon voisin</button>
+            <button type="button" class="btn ghost" id="cancelNameEntryBtn" data-i18n="names.cancel">Annuler la saisie</button>
+          </div>
+        </div>
+      </section>
 
-    <div class="card seatingCard">
-      <div class="seatingIcon">🔄</div>
-      <h2 data-i18n="setup.seatingTitle">Ordre autour de la table</h2>
-      <p data-i18n="setup.seatingText">Le téléphone va faire le tour de la table. Chaque personne saisit son propre prénom puis le passe à son voisin, toujours dans le même sens.</p>
-      <div class="privacyNote" data-i18n="setup.privacy">Les prénoms sont conservés uniquement dans la session active de Sketchy! pour permettre une reprise après fermeture.</div>
-    </div>
-    <div class="actions">
-      <button type="button" class="btn ghost" id="backHomeBtn" data-i18n="common.back">Retour</button>
-      <button type="button" class="btn green" id="startNameEntryBtn" data-i18n="setup.enterNames">Faire le tour des prénoms</button>
-    </div>
-    <div class="startError hidden" id="startError" role="alert" aria-live="assertive"></div>
-  </section>
+      <section id="orderReviewScreen" class="gameScreen compact hidden" aria-labelledby="orderTitle">
+        <div class="panel">
+          <h2 id="orderTitle" data-i18n="order.title">Ordre des joueurs</h2>
+          <p data-i18n="order.text">Après avoir vu son mot, chacun passe le téléphone à la personne suivante.</p>
+          <div class="orderList" id="orderReviewList"></div>
+          <div class="stackActions">
+            <button type="button" class="btn primary" id="confirmOrderBtn" data-i18n="order.confirm">Distribuer les rôles</button>
+            <button type="button" class="btn ghost" id="restartNameEntryBtn" data-i18n="order.restart">Recommencer le tour des prénoms</button>
+          </div>
+        </div>
+      </section>
 
-  <section id="nameEntryScreen" class="hidden">
-    <div class="card center nameEntryCard">
-      <div class="seatingIcon">👤</div>
-      <div class="eyebrow" id="nameEntryProgressText"></div>
-      <div class="playerName" id="nameEntryTitle"></div>
-      <p id="nameEntryInstruction"></p>
-      <div class="progress"><div id="nameEntryProgress"></div></div>
-      <input id="singleNameInput" class="nameEntryInput" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="next" data-i18n-placeholder="names.placeholder" placeholder="Ton prénom">
-      <div class="fieldError hidden" id="nameEntryError" role="alert"></div>
-      <div style="height:13px"></div>
-      <button type="button" class="btn green" id="saveNameAndPassBtn"></button>
-      <div style="height:11px"></div>
-      <button type="button" class="btn ghost" id="cancelNameEntryBtn" data-i18n="names.cancel">Annuler la saisie</button>
-    </div>
-  </section>
+      <section id="passScreen" class="gameScreen compact hidden" aria-labelledby="passTitle">
+        <div class="panel handoff">
+          <div class="sealedTicket" aria-hidden="true"><span></span></div>
+          <h2 id="passTitle"><span class="titleContext" data-i18n="pass.eyebrow">Passe le téléphone à</span><span class="playerName" id="passPlayerName"></span></h2>
+          <p data-i18n="pass.hint">Personne d’autre ne doit voir l’écran.</p>
+          <div class="progressCaption" id="revealProgressText"></div>
+          <div class="progress" aria-hidden="true"><div id="revealProgress"></div></div>
+          <button type="button" class="btn primary" id="revealBtn"><span data-i18n="pass.reveal">Retourner mon billet</span> <span class="arrow" aria-hidden="true"></span></button>
+        </div>
+      </section>
 
-  <section id="orderReviewScreen" class="hidden">
-    <div class="card center">
-      <div class="seatingIcon">✅</div>
-      <div class="eyebrow" data-i18n="order.eyebrow">Tour de table prêt</div>
-      <div class="playerName" data-i18n="order.title">Ordre des joueurs</div>
-      <p data-i18n="order.text">La distribution suivra exactement cet ordre. Après avoir vu son mot, chacun passera naturellement le téléphone à son voisin.</p>
-      <div class="orderList" id="orderReviewList"></div>
-      <div style="height:14px"></div>
-      <button type="button" class="btn green" id="confirmOrderBtn" data-i18n="order.confirm">Distribuer les rôles</button>
-      <div style="height:11px"></div>
-      <button type="button" class="btn ghost" id="restartNameEntryBtn" data-i18n="order.restart">Recommencer le tour des prénoms</button>
-    </div>
-  </section>
+      <section id="secretScreen" class="gameScreen compact hidden" aria-labelledby="secretWord">
+        <div class="panel secretFrame">
+          <div class="secretCard wordTicket">
+            <h2 class="secretWord" id="secretWord"></h2>
+            <p class="secretTip" id="secretTip"></p>
+          </div>
+          <button type="button" class="btn primary" id="hideAndPassBtn"><span data-i18n="secret.hidePass">Cacher et passer</span> <span class="arrow" aria-hidden="true"></span></button>
+        </div>
+      </section>
 
-  <section id="passScreen" class="hidden">
-    <div class="card center">
-      <div class="passIcon">📱</div>
-      <div class="eyebrow" data-i18n="pass.eyebrow">Passe le téléphone à</div>
-      <div class="playerName" id="passPlayerName"></div>
-      <p class="bigHint" data-i18n="pass.hint">Personne d’autre ne doit voir l’écran.</p>
-      <div class="progress"><div id="revealProgress"></div></div>
-      <button type="button" class="btn" id="revealBtn" data-i18n="pass.reveal">Voir mon information</button>
-    </div>
-  </section>
+      <section id="playScreen" class="gameScreen playScreen hidden" aria-labelledby="voteTitle">
+        <div class="panel starterPanel">
+          <h2 id="starterTitle"><span class="titleContext" data-i18n="play.starter">Le premier indice vient de</span><span class="playerName" id="startPlayerName"></span></h2>
+          <p data-i18n="play.instructions">Faites un tour de table, débattez, puis votez.</p>
+        </div>
+        <div class="panel votePanel">
+          <div class="sectionHeading">
+            <h2 id="voteTitle" data-i18n="play.voteTitle">Vote d’élimination</h2>
+            <div class="statusRow"><span id="roundStatus"></span><span id="aliveStatus"></span></div>
+          </div>
+          <div class="playerGrid" id="voteGrid" role="group" aria-labelledby="voteTitle"></div>
+          <button type="button" class="btn danger" id="eliminateBtn" disabled data-i18n="play.eliminate">Éliminer le joueur sélectionné</button>
+        </div>
+        <div class="panel forgotPanel">
+          <h3 data-i18n="play.forgotTitle">Un trou de mémoire ?</h3>
+          <p data-i18n="play.forgotText">Le joueur concerné peut revoir son mot en privé.</p>
+          <button type="button" class="btn ghost" id="forgotWordBtn" data-i18n="play.forgotButton">J’ai oublié mon mot</button>
+        </div>
+      </section>
 
-  <section id="secretScreen" class="hidden">
-    <div class="card">
-      <div class="secretCard">
-        <div class="secretBadge" id="secretRole"></div>
-        <div class="secretWord" id="secretWord"></div>
-        <div class="secretTip" id="secretTip"></div>
-      </div>
-      <div style="height:13px"></div>
-      <button type="button" class="btn secondary" id="hideAndPassBtn" data-i18n="secret.hidePass">Cacher et passer</button>
-    </div>
-  </section>
+      <section id="recallSelectScreen" class="gameScreen compact hidden" aria-labelledby="recallSelectTitle">
+        <div class="panel">
+          <h2 id="recallSelectTitle" data-i18n="recall.selectTitle">Qui a oublié son mot ?</h2>
+          <p data-i18n="recall.selectText">Choisissez uniquement votre propre prénom. Les joueurs éliminés ne peuvent plus consulter leur information.</p>
+          <div class="playerGrid" id="recallPlayerGrid"></div>
+          <button type="button" class="btn ghost" id="cancelRecallBtn" data-i18n="recall.cancel">Annuler et revenir au vote</button>
+        </div>
+      </section>
 
-  <section id="playScreen" class="hidden">
-    <div class="card center">
-      <div class="eyebrow" data-i18n="play.starter">Le premier indice vient de</div>
-      <div class="startBrick" id="startPlayerName"></div>
-      <p data-i18n="play.instructions">Faites un tour de table, débattez, puis votez.</p>
-    </div>
-    <div class="card forgotPanel center">
-      <div class="forgotIcon">🧠</div>
-      <h2 data-i18n="play.forgotTitle">Un trou de mémoire ?</h2>
-      <p data-i18n="play.forgotText">Le joueur concerné peut revoir secrètement son mot sans afficher son rôle.</p>
-      <button type="button" class="btn secondary" id="forgotWordBtn" data-i18n="play.forgotButton">J’ai oublié mon mot</button>
-    </div>
-    <div class="card">
-      <h2 data-i18n="play.voteTitle">Vote d’élimination</h2>
-      <div class="statusRow"><div class="statusChip" id="aliveStatus"></div><div class="statusChip" id="roundStatus"></div></div>
-      <div class="playerGrid" id="voteGrid"></div>
-      <div style="height:15px"></div>
-      <button type="button" class="btn danger" id="eliminateBtn" disabled data-i18n="play.eliminate">Éliminer le joueur sélectionné</button>
-    </div>
-  </section>
+      <section id="recallPassScreen" class="gameScreen compact hidden" aria-labelledby="recallPassTitle">
+        <div class="panel handoff">
+          <div class="sealedTicket" aria-hidden="true"><span></span></div>
+          <h2 id="recallPassTitle"><span class="titleContext" data-i18n="recall.passEyebrow">Passe le téléphone à</span><span class="playerName" id="recallPlayerName"></span></h2>
+          <p data-i18n="recall.passHint">Les autres joueurs détournent les yeux.</p>
+          <div class="stackActions">
+            <button type="button" class="btn primary" id="openRecallBtn" data-i18n="recall.confirmIdentity">Je suis cette personne</button>
+            <button type="button" class="btn ghost" id="backRecallSelectBtn" data-i18n="recall.changePlayer">Changer de joueur</button>
+          </div>
+        </div>
+      </section>
 
-  <section id="recallSelectScreen" class="hidden">
-    <div class="card">
-      <div class="forgotIcon">🧠</div>
-      <h2 class="center" data-i18n="recall.selectTitle">Qui a oublié son mot ?</h2>
-      <p class="center" data-i18n="recall.selectText">Choisissez uniquement votre propre prénom. Les joueurs éliminés ne peuvent plus consulter leur information.</p>
-      <div class="recallGrid" id="recallPlayerGrid"></div>
-      <div style="height:15px"></div>
-      <button type="button" class="btn ghost" id="cancelRecallBtn" data-i18n="recall.cancel">Annuler et revenir au vote</button>
-    </div>
-  </section>
+      <section id="recallSecretScreen" class="gameScreen compact hidden" aria-labelledby="recallTitle">
+        <div class="panel secretFrame">
+          <div class="secretCard holdZone" id="recallHoldZone">
+            <h2 id="recallTitle">
+              <span class="holdPrompt" id="recallPrompt" data-i18n="recall.holdPrompt">Ton mot est caché</span>
+              <span class="secretWord hidden" id="recallWord" aria-live="polite"></span>
+            </h2>
+            <p class="secretTip" id="recallTip" data-i18n="recall.hiddenTip">Le mot disparaît dès que tu relâches le bouton.</p>
+          </div>
+          <div class="stackActions">
+            <button type="button" class="btn primary holdBtn" id="holdRecallBtn" data-i18n="recall.holdButton">Maintenir pour voir mon mot</button>
+            <p class="privacyNote" data-i18n="recall.privacy">Les Civils et les Undercover revoient seulement leur mot. Mr White revoit qu’il n’en a pas.</p>
+            <button type="button" class="btn ghost" id="finishRecallBtn" data-i18n="recall.done">J’ai mémorisé, retour au vote</button>
+          </div>
+        </div>
+      </section>
 
-  <section id="recallPassScreen" class="hidden">
-    <div class="card center">
-      <div class="passIcon">🔒</div>
-      <div class="eyebrow" data-i18n="recall.passEyebrow">Passe le téléphone à</div>
-      <div class="playerName" id="recallPlayerName"></div>
-      <p class="bigHint" data-i18n="recall.passHint">Les autres joueurs détournent les yeux.</p>
-      <button type="button" class="btn" id="openRecallBtn" data-i18n="recall.confirmIdentity">Je suis cette personne</button>
-      <div style="height:11px"></div>
-      <button type="button" class="btn ghost" id="backRecallSelectBtn" data-i18n="recall.changePlayer">Changer de joueur</button>
-    </div>
-  </section>
+      <section id="eliminationScreen" class="gameScreen compact hidden" aria-labelledby="eliminationTitle">
+        <div class="panel">
+          <h2 id="eliminationTitle"><span class="titleContext" data-i18n="elim.eyebrow">Joueur éliminé</span><span class="playerName" id="eliminatedName"></span></h2>
+          <div class="revealRole" id="eliminatedRole"></div>
+          <p id="eliminatedInfo">Son mot reste secret jusqu’à la fin.</p>
+          <div id="whiteGuessBox" class="hidden">
+            <h3 data-i18n="elim.whiteChanceTitle">Dernière chance de Mr White</h3>
+            <p data-i18n="elim.whiteChanceText">Il peut proposer exactement le mot des Civils.</p>
+            <label for="whiteGuessInput" data-i18n="elim.guessLabel">Sa proposition</label>
+            <input id="whiteGuessInput" autocomplete="off" enterkeyhint="go">
+            <div class="fieldError hidden" id="whiteGuessError" role="alert" data-i18n="elim.guessError">Entre une proposition pour vérifier la réponse.</div>
+            <button type="button" class="btn primary" id="checkWhiteGuessBtn" data-i18n="elim.check">Vérifier la réponse</button>
+          </div>
+          <button type="button" class="btn primary" id="continueBtn" data-i18n="elim.continue">Continuer la partie</button>
+        </div>
+      </section>
 
-  <section id="recallSecretScreen" class="hidden">
-    <div class="card">
-      <div class="holdZone" id="recallHoldZone">
-        <div class="secretBadge" id="recallBadge"></div>
-        <div class="holdPrompt" id="recallPrompt"></div>
-        <div class="holdWord hidden" id="recallWord"></div>
-        <div class="secretTip" id="recallTip"></div>
-      </div>
-      <div style="height:13px"></div>
-      <button type="button" class="btn holdBtn" id="holdRecallBtn"></button>
-      <div class="privacyNote center" data-i18n="recall.privacy">Pour un Civil ou un Undercover, seul le mot est affiché. Mr White revoit uniquement son absence de mot.</div>
-      <div style="height:12px"></div>
-      <button type="button" class="btn secondary" id="finishRecallBtn" data-i18n="recall.done">J’ai mémorisé — retour au vote</button>
-    </div>
-  </section>
+      <section id="endScreen" class="gameScreen compact hidden" aria-labelledby="winnerTitle">
+        <div class="panel">
+          <h2 id="winnerTitle"></h2>
+          <p id="winnerText"></p>
+          <div class="wordReveal" id="finalWords"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="samePlayersBtn" data-i18n="end.sameGroup">Continuer avec ce groupe</button>
+          <button type="button" class="btn ghost" id="resetBtn" data-i18n="end.newGame">Créer une nouvelle partie</button>
+        </div>
+      </section>
 
-  <section id="eliminationScreen" class="hidden">
-    <div class="card center">
-      <div class="eyebrow" data-i18n="elim.eyebrow">Joueur éliminé</div>
-      <div class="playerName" id="eliminatedName"></div>
-      <div class="revealRole" id="eliminatedRole"></div>
-      <div class="secretReminder" id="eliminatedInfo"></div>
-      <div id="whiteGuessBox" class="hidden">
-        <div class="divider"></div>
-        <h3 data-i18n="elim.whiteChanceTitle">Dernière chance de Mr White</h3>
-        <p data-i18n="elim.whiteChanceText">Il peut proposer exactement le mot des Civils.</p>
-        <input id="whiteGuessInput" autocomplete="off" data-i18n-placeholder="elim.guessPlaceholder" placeholder="Sa proposition…">
-        <div style="height:11px"></div>
-        <button type="button" class="btn warning" id="checkWhiteGuessBtn" data-i18n="elim.check">Vérifier la réponse</button>
-      </div>
-      <div style="height:14px"></div>
-      <button type="button" class="btn" id="continueBtn" data-i18n="elim.continue">Continuer la partie</button>
-    </div>
-  </section>
+      <section id="groupManageScreen" class="gameScreen compact hidden" aria-labelledby="groupTitle">
+        <div class="panel">
+          <h2 id="groupTitle" data-i18n="group.title">Qui reste ?</h2>
+          <p data-i18n="group.text">Retire les personnes qui quittent la table. L’ordre des autres joueurs est conservé.</p>
+          <div class="groupManageList" id="groupManageList"></div>
+          <div class="notice" id="groupManageSummary" role="status"></div>
+          <p class="privacyNote" id="groupManageNotice" role="status"></p>
+          <div class="stackActions">
+            <button type="button" class="btn primary" id="startWithGroupBtn" data-i18n="group.restart">Relancer avec les joueurs restants</button>
+            <button type="button" class="btn ghost" id="backToResultsBtn" data-i18n="group.back">Retour aux résultats</button>
+          </div>
+        </div>
+      </section>
+    </main>
 
-  <section id="endScreen" class="hidden">
-    <div class="card center">
-      <div class="winnerCrown">🏆</div>
-      <div class="eyebrow" data-i18n="end.eyebrow">Partie Sketchy! terminée</div>
-      <div class="winnerTitle" id="winnerTitle"></div>
-      <p id="winnerText"></p>
-      <div class="wordReveal" id="finalWords"></div>
-    </div>
-    <div class="actions">
-      <button type="button" class="btn green" id="samePlayersBtn" data-i18n="end.sameGroup">Continuer avec ce groupe</button>
-      <button type="button" class="btn ghost" id="resetBtn" data-i18n="end.newGame">Créer une nouvelle partie</button>
-    </div>
-  </section>
-
-  <section id="groupManageScreen" class="hidden">
-    <div class="card center">
-      <div class="seatingIcon">👥</div>
-      <div class="eyebrow" data-i18n="group.eyebrow">Continuer avec ce groupe</div>
-      <div class="playerName" data-i18n="group.title">Qui reste ?</div>
-      <p data-i18n="group.text">Retire les personnes qui quittent la table. L’ordre des autres joueurs est conservé.</p>
-      <div class="groupManageList" id="groupManageList"></div>
-      <div class="notice" id="groupManageSummary"></div>
-      <div class="privacyNote" id="groupManageNotice"></div>
-      <div style="height:14px"></div>
-      <button type="button" class="btn green" id="startWithGroupBtn" data-i18n="group.restart">Relancer avec les joueurs restants</button>
-      <div style="height:11px"></div>
-      <button type="button" class="btn ghost" id="backToResultsBtn" data-i18n="group.back">Retour aux résultats</button>
-    </div>
-  </section>
-
-  <div class="footer" id="footerText"></div>
-</div>
-<script src="i18n-fr.js"></script>
-<script src="i18n-en.js"></script>
-<script src="i18n.js"></script>
-<script src="words.js"></script>
-<script src="words-en.js"></script>
-<script src="words-en-food.js"></script>
-<script src="words-en-objects.js"></script>
-<script src="words-en-places.js"></script>
-<script src="words-en-nature.js"></script>
-<script src="words-en-culture.js"></script>
-<script src="words-en-daily.js"></script>
-<script src="game-core.js"></script>
-<script src="game-flow.js"></script>
-<script src="game-runtime.js"></script>
-<script src="app.js"></script>
+    <footer class="footer wrap"><span data-i18n="footer.local">Les parties restent sur ce téléphone</span><span id="platformLabel">Web</span></footer>
+  </div>
+  <script src="i18n-fr.js"></script>
+  <script src="i18n-en.js"></script>
+  <script src="i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="words-en.js"></script>
+  <script src="words-en-food.js"></script>
+  <script src="words-en-objects.js"></script>
+  <script src="words-en-places.js"></script>
+  <script src="words-en-nature.js"></script>
+  <script src="words-en-culture.js"></script>
+  <script src="words-en-daily.js"></script>
+  <script src="game-core.js"></script>
+  <script src="game-flow.js"></script>
+  <script src="game-runtime.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
 </body>
 </html>

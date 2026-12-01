@@ -3,6 +3,8 @@
 SketchyI18n.init();
 migrateLegacyStorage();
 
+const refreshTrial = bindTrial();
+
 document.querySelectorAll("[data-lang]").forEach(button => {
   bindReliableTap(button, () => {
     if (isLanguageLocked()) return;
@@ -52,6 +54,7 @@ bindClick("discardSessionBtn", () => {
   groupDraft = [];
   syncLanguageLockUI();
   refreshLocalizedUI();
+  $("newGameBtn").focus();
 });
 bindClick("backHomeBtn", () => showScreen("homeScreen"));
 
@@ -100,6 +103,13 @@ bindClick("openRecallBtn", openRecallSecret);
 bindClick("finishRecallBtn", finishRecall);
 bindClick("eliminateBtn", eliminateSelected);
 bindClick("checkWhiteGuessBtn", checkWhiteGuess);
+$("whiteGuessInput").addEventListener("input", clearWhiteGuessError);
+$("whiteGuessInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    checkWhiteGuess();
+  }
+});
 bindClick("continueBtn", continueAfterElimination);
 bindClick("samePlayersBtn", openGroupManager);
 bindClick("startWithGroupBtn", startWithManagedGroup);
@@ -117,6 +127,47 @@ bindClick("resetBtn", () => {
   syncLanguageLockUI();
   showScreen("setupScreen");
 });
+
+function bindTrial() {
+  const tickets = Array.from($("trial").querySelectorAll("[data-trial-word]"));
+  const status = $("trialStatus");
+  const reset = $("resetTrialBtn");
+  const roundCount = 3;
+  let round = 0;
+
+  function render() {
+    const intruderIndex = (round + 1) % tickets.length;
+    const undercoverWord = t(`trial.under${round + 1}`);
+    const civilWord = t(`trial.civil${round + 1}`);
+    const complete = tickets.every(ticket => ticket.getAttribute("aria-pressed") === "true");
+    tickets.forEach((ticket, index) => {
+      const revealed = ticket.getAttribute("aria-pressed") === "true";
+      const word = index === intruderIndex ? undercoverWord : civilWord;
+      ticket.querySelector(".ticketWord").textContent = revealed
+        ? word
+        : t("trial.word", { number: index + 1 });
+      ticket.classList.toggle("is-intruder", complete && index === intruderIndex);
+    });
+
+    const message = complete ? t("trial.complete", { word: undercoverWord }) : t("trial.incomplete");
+    if (status.textContent !== message) status.textContent = message;
+    reset.classList.toggle("hidden", !complete);
+  }
+
+  tickets.forEach(ticket => {
+    ticket.onclick = () => {
+      ticket.setAttribute("aria-pressed", String(ticket.getAttribute("aria-pressed") !== "true"));
+      render();
+    };
+  });
+  reset.onclick = () => {
+    round = (round + 1) % roundCount;
+    tickets.forEach(ticket => ticket.setAttribute("aria-pressed", "false"));
+    render();
+    tickets[0].focus();
+  };
+  return render;
+}
 
 bindRecallHold();
 

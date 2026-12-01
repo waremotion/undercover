@@ -1,0 +1,51 @@
+{
+ "start": "2026-12-01T07:37:51.809Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 1,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-12-01T07:46:46.738Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "gaming",
+  "category": "jeu de déduction sur téléphone partagé",
+  "primary": "Lancer une partie",
+  "rounds": 3,
+  "start": "2026-12-01T07:37:51.809Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "6dd16f4ef92b762d",
+ "page": "index.html",
+ "found": {
+  "fails": [],
+  "warns": [],
+  "crashed": [
+   "copy-lint.mjs could not run (exit 0: spawnSync /usr/bin/node EPERM)",
+   "consistency.mjs gave no report (exit 2)",
+   "check.mjs could not run (exit 2)"
+  ],
+  "seconds": {
+   "consistency": 0,
+   "layout": 0
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 0,
+ "note": "copy-lint.mjs could not run (exit 0: spawnSync /usr/bin/node EPERM); consistency.mjs gave no report (exit 2); check.mjs could not run (exit 2)",
+ "at": "2026-12-01T07:46:46.738Z"
+}

@@ -147,7 +147,7 @@ function currentPool(language = currentLanguage()) {
 }
 
 function updatePairCount() {
-  $("pairCountPill").textContent = t("top.pairs", { count: wordBank().length });
+  $("wordPairCount").textContent = t("home.wordPairs", { count: wordBank().length });
 }
 
 function updatePoolStatus() {
@@ -286,14 +286,21 @@ function updateResumeCard() {
 
 function showScreen(id) {
   currentScreenId = id;
+  document.querySelector(".app").dataset.screen = id;
   screens.forEach(screenId => {
     const element = $(screenId);
     if (element) element.classList.toggle("hidden", screenId !== id);
   });
+  $("rulesLink").classList.toggle("hidden", id !== "homeScreen");
   saveSession();
   requestAnimationFrame(() => {
-    try { scrollTo({ top: 0, left: 0, behavior: "smooth" }); }
-    catch (error) { scrollTo(0, 0); }
+    if (currentScreenId !== id) return;
+    scrollTo(0, 0);
+    const heading = $(id).querySelector(id === "homeScreen" ? "h1" : "h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
   });
 }
 
@@ -310,9 +317,13 @@ function clearStartError() {
 function showNameEntryError(message) {
   $("nameEntryError").textContent = message;
   $("nameEntryError").classList.remove("hidden");
+  $("singleNameInput").setAttribute("aria-invalid", "true");
+  $("singleNameInput").setAttribute("aria-describedby", "nameEntryError");
 }
 
 function clearNameEntryError() {
   $("nameEntryError").classList.add("hidden");
   $("nameEntryError").textContent = "";
+  $("singleNameInput").removeAttribute("aria-invalid");
+  $("singleNameInput").removeAttribute("aria-describedby");
 }

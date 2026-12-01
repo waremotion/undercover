@@ -22,6 +22,7 @@ function renderNameEntryStep({ focus = true } = {}) {
     $("singleNameInput").value = "";
     clearNameEntryError();
     setTimeout(() => {
+      if (currentScreenId !== "nameEntryScreen") return;
       try { $("singleNameInput").focus({ preventScroll: true }); }
       catch (error) { $("singleNameInput").focus(); }
     }, 180);
@@ -122,6 +123,10 @@ function showPass() {
   }
   const id = game.revealOrder[game.revealIndex];
   $("passPlayerName").textContent = game.players[id].name;
+  $("revealProgressText").textContent = t("pass.progress", {
+    current: game.revealIndex + 1,
+    total: game.revealOrder.length
+  });
   $("revealProgress").style.width = `${(game.revealIndex / game.revealOrder.length) * 100}%`;
   showScreen("passScreen");
 }
@@ -131,12 +136,10 @@ function renderSecret() {
   if (!player) return;
 
   if (player.role === "white") {
-    $("secretRole").textContent = t("common.mrWhite");
     $("secretWord").textContent = t("secret.noWord");
     $("secretWord").classList.add("whiteWord");
     $("secretTip").textContent = t("secret.whiteTip");
   } else {
-    $("secretRole").textContent = t("secret.wordBadge");
     $("secretWord").textContent = player.role === "civil" ? game.pair.civil : game.pair.undercover;
     $("secretWord").classList.remove("whiteWord");
     $("secretTip").textContent = t("secret.wordTip");
@@ -149,6 +152,7 @@ function revealSecret() {
 }
 
 function hideAndPass() {
+  $("secretWord").textContent = "";
   game.revealIndex += 1;
   showPass();
 }
@@ -203,13 +207,21 @@ function renderVoteGrid() {
 
   game.players.forEach(player => {
     const button = document.createElement("button");
+    const selected = selectedPlayerId === player.id;
     button.type = "button";
-    button.className = `playerTile${!player.alive ? " out" : ""}${selectedPlayerId === player.id ? " selected" : ""}`;
+    button.className = `playerTile${!player.alive ? " out" : ""}${selected ? " selected" : ""}`;
     button.textContent = player.name;
     button.disabled = !player.alive;
+    button.setAttribute("aria-pressed", String(selected));
     button.onclick = () => {
+      const previous = $("voteGrid").querySelector(".selected");
+      if (previous) {
+        previous.classList.remove("selected");
+        previous.setAttribute("aria-pressed", "false");
+      }
       selectedPlayerId = player.id;
-      renderVoteGrid();
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
       $("eliminateBtn").disabled = false;
       saveSession();
     };
@@ -253,7 +265,6 @@ function showRecallWord() {
   if (!player) return;
 
   const isWhite = player.role === "white";
-  $("recallBadge").textContent = isWhite ? t("common.mrWhite") : t("secret.wordBadge");
   $("recallWord").textContent = isWhite
     ? t("secret.noWord")
     : (player.role === "civil" ? game.pair.civil : game.pair.undercover);
@@ -267,9 +278,9 @@ function showRecallWord() {
 function hideRecallWord() {
   if (!$("recallWord")) return;
   $("recallWord").classList.add("hidden");
+  $("recallWord").textContent = "";
   $("recallPrompt").classList.remove("hidden");
   $("recallPrompt").textContent = t("recall.holdPrompt");
-  $("recallBadge").textContent = t("recall.badge");
   $("recallTip").textContent = t("recall.hiddenTip");
   $("holdRecallBtn").textContent = t("recall.holdButton");
 }
@@ -310,7 +321,14 @@ function renderEliminationScreen({ navigate = true } = {}) {
   }
 
   $("whiteGuessInput").value = "";
+  clearWhiteGuessError();
   if (navigate) showScreen("eliminationScreen");
+}
+
+function clearWhiteGuessError() {
+  $("whiteGuessError").classList.add("hidden");
+  $("whiteGuessInput").removeAttribute("aria-invalid");
+  $("whiteGuessInput").removeAttribute("aria-describedby");
 }
 
 function eliminateSelected() {
@@ -326,8 +344,10 @@ function eliminateSelected() {
 function checkWhiteGuess() {
   const guess = normalize($("whiteGuessInput").value);
   if (!guess) {
-    $("whiteGuessInput").classList.add("shake");
-    setTimeout(() => $("whiteGuessInput").classList.remove("shake"), 400);
+    $("whiteGuessInput").setAttribute("aria-invalid", "true");
+    $("whiteGuessInput").setAttribute("aria-describedby", "whiteGuessError");
+    $("whiteGuessError").classList.remove("hidden");
+    $("whiteGuessInput").focus();
     return;
   }
 
@@ -424,7 +444,12 @@ function renderGroupManager(message = "") {
     </div>`).join("");
 
   $("groupManageList").querySelectorAll("[data-member-index]").forEach(button => {
-    button.onclick = () => toggleGroupMember(Number(button.dataset.memberIndex));
+    button.onclick = () => {
+      const { memberIndex } = button.dataset;
+      const hadFocus = document.activeElement === button;
+      toggleGroupMember(Number(memberIndex));
+      if (hadFocus) $("groupManageList").querySelector(`[data-member-index="${memberIndex}"]`).focus({ preventScroll: true });
+    };
   });
 
   const projectedUnder = Math.min(settings.under, Math.max(1, activeCount - 3));

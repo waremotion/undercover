@@ -92,11 +92,12 @@ function updateFooterAndTitle() {
   const platform = detectPlatform();
   document.documentElement.dataset.platform = platform.id;
   document.title = `Sketchy! — ${platform.label}`;
-  $("footerText").textContent = t("footer", { platform: platform.label });
+  $("platformLabel").textContent = platform.label;
 }
 
 function refreshLocalizedUI() {
   SketchyI18n.apply(document);
+  refreshTrial();
   updateSettingsUI();
   updateResumeCard();
   updateFooterAndTitle();
@@ -168,6 +169,7 @@ function bindReliableTap(element, handler) {
 function bindRecallHold() {
   const button = $("holdRecallBtn");
   const start = event => {
+    if ("button" in event && event.button !== 0) return;
     if (event.cancelable) event.preventDefault();
     showRecallWord();
   };
@@ -192,6 +194,14 @@ function bindRecallHold() {
     button.addEventListener("mousedown", start);
     ["mouseup", "mouseleave"].forEach(type => button.addEventListener(type, end));
   }
+  const isHoldKey = event => event.key === "Enter" || event.key === " ";
+  button.addEventListener("keydown", event => {
+    if (!isHoldKey(event)) return;
+    event.preventDefault();
+    if (!event.repeat) showRecallWord();
+  });
+  button.addEventListener("keyup", event => { if (isHoldKey(event)) end(event); });
+  button.addEventListener("blur", end);
   button.addEventListener("contextmenu", event => event.preventDefault());
 }
 
