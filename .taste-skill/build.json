@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "gaming",
+ "category": "jeu de déduction sur téléphone partagé",
+ "primary": "Lancer une partie",
+ "rounds": 3,
+ "start": "2026-12-01T07:37:51.809Z",
+ "by": "gate.mjs --start"
+}
