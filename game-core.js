@@ -10,6 +10,7 @@ const LEGACY_SESSION_KEYS = ["undercover_active_session_v1", "sketchy_active_ses
 const SESSION_VERSION = 2;
 const OLD_NAME_KEYS = ["undercover_seating_order_v1", "undercover_names"];
 const WORD_BANKS = { fr: WORD_PAIRS, en: WORD_PAIRS_EN };
+const DEFAULT_SETTINGS = { players: 13, under: 2, white: 1, category: "all" };
 
 const $ = id => document.getElementById(id);
 const screens = [
@@ -19,7 +20,7 @@ const screens = [
   "endScreen", "groupManageScreen"
 ];
 
-let settings = { players: 13, under: 2, white: 1, category: "all" };
+let settings = { ...DEFAULT_SETTINGS };
 let game = null;
 let selectedPlayerId = null;
 let recallPlayerId = null;
@@ -71,6 +72,15 @@ function wordHistoryKey(language = currentLanguage()) {
   return WORD_HISTORY_KEYS[language] || WORD_HISTORY_KEYS.fr;
 }
 
+function normalizeSessionGame(storedGame) {
+  return {
+    ...storedGame,
+    language: storedGame.language === "en" ? "en" : "fr",
+    currentStarterId: storedGame.currentStarterId ?? storedGame.lastStarterId ?? null,
+    whiteGuessResolved: Boolean(storedGame.whiteGuessResolved)
+  };
+}
+
 function migrateLegacyStorage() {
   const currentFrench = safeStorage.getItem(WORD_HISTORY_KEYS.fr);
   const legacyFrench = safeStorage.getItem(LEGACY_WORD_HISTORY_KEY);
@@ -83,20 +93,17 @@ function migrateLegacyStorage() {
   if (safeStorage.getItem(SESSION_KEY) === null) {
     for (const legacyKey of LEGACY_SESSION_KEYS) {
       const legacy = readJson(legacyKey, null);
-      if (legacy && legacy.game) {
-        const migrated = {
-          ...legacy,
-          version: SESSION_VERSION,
-          game: {
-            ...legacy.game,
-            language: legacy.game.language || "fr",
-            currentStarterId: legacy.game.currentStarterId ?? legacy.game.lastStarterId ?? null,
-            whiteGuessResolved: Boolean(legacy.game.whiteGuessResolved)
-          }
-        };
-        safeStorage.setItem(SESSION_KEY, JSON.stringify(migrated));
-        break;
-      }
+      if (!legacy?.game) continue;
+
+      const migrated = {
+        ...legacy,
+        version: SESSION_VERSION,
+        game: normalizeSessionGame(legacy.game)
+      };
+      if (!isValidSession(migrated)) continue;
+
+      safeStorage.setItem(SESSION_KEY, JSON.stringify(migrated));
+      break;
     }
   }
   LEGACY_SESSION_KEYS.forEach(key => safeStorage.removeItem(key));
@@ -213,7 +220,7 @@ function isValidSession(session) {
   const storedGame = session.game;
   if (!storedGame.pair || !Array.isArray(storedGame.players) || storedGame.players.length < 4) return false;
   if (!storedGame.players.every(player =>
-    Number.isInteger(player.id) &&
+    player && Number.isInteger(player.id) &&
     typeof player.name === "string" && player.name.trim() &&
     ["civil", "under", "white"].includes(player.role) &&
     typeof player.alive === "boolean"
@@ -239,14 +246,18 @@ function saveSession() {
     game,
     currentScreenId,
     selectedPlayerId,
-    recallPlayerId,
     groupDraft
   }));
 }
 
 function clearActiveSession() {
+  game = null;
+  selectedPlayerId = null;
+  recallPlayerId = null;
+  pendingNames = [];
+  nameEntryIndex = 0;
+  groupDraft = [];
   safeStorage.removeItem(SESSION_KEY);
-  updateResumeCard();
 }
 
 function formatSavedTime(value) {
@@ -292,6 +303,7 @@ function showScreen(id) {
     if (element) element.classList.toggle("hidden", screenId !== id);
   });
   $("rulesLink").classList.toggle("hidden", id !== "homeScreen");
+  syncLanguageLockUI();
   saveSession();
   requestAnimationFrame(() => {
     if (currentScreenId !== id) return;

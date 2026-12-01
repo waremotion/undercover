@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="fr" data-type="software">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -20,7 +20,6 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="i18n.css">
   <link rel="stylesheet" href="assets/motion/motion.css">
-  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
 <body>
   <div class="app" data-screen="homeScreen">
@@ -28,7 +27,7 @@
     <header class="topbar wrap">
       <div class="logo"><span class="logoTicket" aria-hidden="true"></span>Sketchy!</div>
       <div class="topbarTools">
-        <a class="rulesLink m-link" id="rulesLink" href="#rules" data-i18n="home.rulesLink">Règles du jeu</a>
+        <a class="rulesLink" id="rulesLink" href="#rules" data-i18n="home.rulesLink">Règles du jeu</a>
         <div class="languageSwitch" role="group" data-i18n-aria-label="language.label">
           <button type="button" class="languageBtn" data-lang="fr" data-i18n-aria-label="language.fr">FR</button>
           <button type="button" class="languageBtn" data-lang="en" data-i18n-aria-label="language.en">EN</button>
@@ -38,9 +37,9 @@
 
     <main id="main" tabindex="-1">
       <section id="homeScreen" aria-labelledby="homeTitle">
-        <div class="homeHero hero wrap" data-enter>
+        <div class="homeHero wrap">
           <div class="heroCopy">
-            <h1 id="homeTitle" data-enter-whole>Sketchy!</h1>
+            <h1 id="homeTitle">Sketchy!</h1>
             <p class="hero__lead" data-i18n-html="home.lead">Le jeu de déduction sur un seul téléphone, pour <strong>4 à 20 joueurs.</strong></p>
             <div class="resumeSessionCard hidden" id="resumeSessionCard">
               <p id="resumeSessionMeta"></p>
@@ -52,7 +51,7 @@
             <button type="button" class="btn primary startButton" id="newGameBtn"><span data-i18n="home.start">Lancer une partie</span><span class="arrow" aria-hidden="true"></span></button>
           </div>
 
-          <div class="trial" id="trial" data-enter-media aria-labelledby="trialTitle">
+          <div class="trial" id="trial" aria-labelledby="trialTitle">
             <div class="trialHeading">
               <h2 id="trialTitle" data-i18n="trial.title">Un tour d’essai</h2>
               <p data-i18n="trial.hint">Retourne les trois mots.</p>
@@ -244,13 +243,13 @@
         <div class="panel secretFrame">
           <div class="secretCard holdZone" id="recallHoldZone">
             <h2 id="recallTitle">
-              <span class="holdPrompt" id="recallPrompt" data-i18n="recall.holdPrompt">Ton mot est caché</span>
+              <span class="holdPrompt" id="recallPrompt">Ton mot est caché</span>
               <span class="secretWord hidden" id="recallWord" aria-live="polite"></span>
             </h2>
-            <p class="secretTip" id="recallTip" data-i18n="recall.hiddenTip">Le mot disparaît dès que tu relâches le bouton.</p>
+            <p class="secretTip" id="recallTip">Le mot disparaît dès que tu relâches le bouton.</p>
           </div>
           <div class="stackActions">
-            <button type="button" class="btn primary holdBtn" id="holdRecallBtn" data-i18n="recall.holdButton">Maintenir pour voir mon mot</button>
+            <button type="button" class="btn primary holdBtn" id="holdRecallBtn">Maintenir pour voir mon mot</button>
             <p class="privacyNote" data-i18n="recall.privacy">Les Civils et les Undercover revoient seulement leur mot. Mr White revoit qu’il n’en a pas.</p>
             <button type="button" class="btn ghost" id="finishRecallBtn" data-i18n="recall.done">J’ai mémorisé, retour au vote</button>
           </div>
@@ -318,6 +317,5 @@
   <script src="game-flow.js"></script>
   <script src="game-runtime.js"></script>
   <script src="app.js"></script>
-  <script type="module" src="assets/motion/motion.js"></script>
 </body>
 </html>

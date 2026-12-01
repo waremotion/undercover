@@ -15,11 +15,8 @@ document.querySelectorAll("[data-lang]").forEach(button => {
 SketchyI18n.onChange(() => {
   if (isLanguageLocked() && game?.language && currentLanguage() !== game.language) {
     SketchyI18n.setLanguage(game.language, { persist: false, notify: false });
-    refreshLocalizedUI();
-    return;
   }
   refreshLocalizedUI();
-  saveSession();
 });
 
 document.querySelectorAll("[data-counter]").forEach(button => button.addEventListener("click", () => {
@@ -42,17 +39,11 @@ bindClick("newGameBtn", () => {
   pendingNames = [];
   groupDraft = [];
   updateSettingsUI();
-  syncLanguageLockUI();
   showScreen("setupScreen");
 });
 bindClick("resumeSessionBtn", restoreSession);
 bindClick("discardSessionBtn", () => {
   clearActiveSession();
-  game = null;
-  selectedPlayerId = null;
-  recallPlayerId = null;
-  groupDraft = [];
-  syncLanguageLockUI();
   refreshLocalizedUI();
   $("newGameBtn").focus();
 });
@@ -74,10 +65,7 @@ bindClick("resetWordsBtn", () => {
 
 bindReliableTap($("startNameEntryBtn"), beginNameEntry);
 bindReliableTap($("saveNameAndPassBtn"), saveCurrentName);
-bindReliableTap($("confirmOrderBtn"), () => {
-  safeStartGameWithNames([...pendingNames]);
-  syncLanguageLockUI();
-});
+bindReliableTap($("confirmOrderBtn"), () => safeStartGameWithNames(pendingNames));
 
 $("singleNameInput").addEventListener("keydown", event => {
   if (event.key === "Enter") {
@@ -117,15 +105,9 @@ bindClick("backToResultsBtn", () => renderEndScreen());
 
 bindClick("resetBtn", () => {
   clearActiveSession();
-  game = null;
-  selectedPlayerId = null;
-  recallPlayerId = null;
-  pendingNames = [];
-  groupDraft = [];
-  settings = { players: 13, under: 2, white: 1, category: "all" };
-  updateSettingsUI();
-  syncLanguageLockUI();
+  settings = { ...DEFAULT_SETTINGS };
   showScreen("setupScreen");
+  refreshLocalizedUI();
 });
 
 function bindTrial() {
@@ -183,5 +165,4 @@ addEventListener("blur", hideRecallWord);
 addEventListener("orientationchange", () => setTimeout(() => scrollTo(0, 0), 180));
 
 refreshLocalizedUI();
-syncLanguageLockUI();
 registerServiceWorker();

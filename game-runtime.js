@@ -35,12 +35,7 @@ function restoreSession() {
 
   restoringSession = true;
   try {
-    game = {
-      ...session.game,
-      language: session.game.language || "fr",
-      currentStarterId: session.game.currentStarterId ?? session.game.lastStarterId ?? null,
-      whiteGuessResolved: Boolean(session.game.whiteGuessResolved)
-    };
+    game = normalizeSessionGame(session.game);
     SketchyI18n.setLanguage(game.language, { persist: false, notify: false });
     settings = {
       players: game.players.length,
@@ -54,8 +49,6 @@ function restoreSession() {
     recallPlayerId = null;
     groupDraft = Array.isArray(session.groupDraft) ? session.groupDraft : [];
     pendingNames = game.players.map(player => player.name);
-    updateSettingsUI();
-
     const requestedScreen = normalizeRestoredScreen(session.currentScreenId);
     if (requestedScreen === "groupManageScreen" && groupDraft.length) {
       renderGroupManager();
@@ -71,32 +64,27 @@ function restoreSession() {
     }
   } finally {
     restoringSession = false;
-    refreshLocalizedUI();
     saveSession();
-    updateResumeCard();
-    syncLanguageLockUI();
+    refreshLocalizedUI();
   }
 }
 
-function detectPlatform() {
+function platformLabel() {
   const userAgent = navigator.userAgent || "";
   const isIOS = /iPad|iPhone|iPod/i.test(userAgent)
     || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const isAndroid = /Android/i.test(userAgent);
-  return isIOS ? { id: "ios", label: "iOS" }
-    : isAndroid ? { id: "android", label: "Android" }
-      : { id: "web", label: t("common.web") };
+  if (isIOS) return "iOS";
+  if (/Android/i.test(userAgent)) return "Android";
+  return t("common.web");
 }
 
 function updateFooterAndTitle() {
-  const platform = detectPlatform();
-  document.documentElement.dataset.platform = platform.id;
-  document.title = `Sketchy! — ${platform.label}`;
-  $("platformLabel").textContent = platform.label;
+  const platform = platformLabel();
+  document.title = `Sketchy! — ${platform}`;
+  $("platformLabel").textContent = platform;
 }
 
 function refreshLocalizedUI() {
-  SketchyI18n.apply(document);
   refreshTrial();
   updateSettingsUI();
   updateResumeCard();
@@ -112,19 +100,6 @@ function refreshLocalizedUI() {
     }
   } else if (currentScreenId === "orderReviewScreen") {
     renderOrderReview(pendingNames);
-  } else if (currentScreenId === "secretScreen" && game) {
-    renderSecret();
-  } else if (currentScreenId === "playScreen" && game) {
-    renderPlayScreen({ navigate: false });
-  } else if (currentScreenId === "recallSecretScreen") {
-    if ($("recallWord").classList.contains("hidden")) hideRecallWord();
-    else showRecallWord();
-  } else if (currentScreenId === "eliminationScreen" && game) {
-    renderEliminationScreen({ navigate: false });
-  } else if (currentScreenId === "endScreen" && game) {
-    renderEndScreen({ navigate: false });
-  } else if (currentScreenId === "groupManageScreen" && game) {
-    renderGroupManager();
   }
 }
 

@@ -131,7 +131,7 @@ function showPass() {
   showScreen("passScreen");
 }
 
-function renderSecret() {
+function revealSecret() {
   const player = game.players[game.revealOrder[game.revealIndex]];
   if (!player) return;
 
@@ -144,10 +144,6 @@ function renderSecret() {
     $("secretWord").classList.remove("whiteWord");
     $("secretTip").textContent = t("secret.wordTip");
   }
-}
-
-function revealSecret() {
-  renderSecret();
   showScreen("secretScreen");
 }
 
@@ -168,7 +164,7 @@ function chooseStarter() {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-function renderPlayScreen({ navigate = true } = {}) {
+function renderPlayScreen() {
   let starter = game.players.find(player =>
     player.id === game.currentStarterId && player.alive && player.role !== "white"
   );
@@ -185,17 +181,11 @@ function renderPlayScreen({ navigate = true } = {}) {
 
   $("startPlayerName").textContent = starter.name;
   renderVoteGrid();
-  if (navigate) showScreen("playScreen");
+  showScreen("playScreen");
 }
 
 function beginPlay() {
-  const starter = chooseStarter();
-  if (!starter) {
-    finishGame(evaluateWinner() || "white_survival");
-    return;
-  }
-  game.lastStarterId = starter.id;
-  game.currentStarterId = starter.id;
+  game.currentStarterId = null;
   renderPlayScreen();
 }
 
@@ -297,7 +287,7 @@ function roleLabel(role) {
   return t("common.mrWhite");
 }
 
-function renderEliminationScreen({ navigate = true } = {}) {
+function renderEliminationScreen() {
   const player = game.eliminated;
   if (!player) {
     renderPlayScreen();
@@ -322,7 +312,7 @@ function renderEliminationScreen({ navigate = true } = {}) {
 
   $("whiteGuessInput").value = "";
   clearWhiteGuessError();
-  if (navigate) showScreen("eliminationScreen");
+  showScreen("eliminationScreen");
 }
 
 function clearWhiteGuessError() {
@@ -381,7 +371,6 @@ function continueAfterElimination() {
   game.voteNumber += 1;
   game.eliminated = null;
   game.whiteGuessResolved = false;
-  game.currentStarterId = null;
   selectedPlayerId = null;
   beginPlay();
 }
@@ -395,7 +384,7 @@ function winnerData(type) {
   }[type];
 }
 
-function renderEndScreen({ navigate = true } = {}) {
+function renderEndScreen() {
   const data = winnerData(game.winner);
   if (!data) {
     renderPlayScreen();
@@ -407,7 +396,7 @@ function renderEndScreen({ navigate = true } = {}) {
   $("finalWords").innerHTML = `
     <div class="wordTile"><strong>${escapeHtml(t("end.civilWord"))}</strong><span>${escapeHtml(game.pair.civil)}</span></div>
     <div class="wordTile"><strong>${escapeHtml(t("end.underWord"))}</strong><span>${escapeHtml(game.pair.undercover)}</span></div>`;
-  if (navigate) showScreen("endScreen");
+  showScreen("endScreen");
 }
 
 function finishGame(type) {
